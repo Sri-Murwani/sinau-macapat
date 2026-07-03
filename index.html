@@ -1,0 +1,944 @@
+<!doctype html>
+<html lang="jv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sinau Tembang Macapat</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800&amp;family=Playfair+Display:wght@700;800&amp;display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --gold: #c9a227;
+        --brown-dark: #1c1917;
+        --brown-mid: #6b4423;
+        --cream: #faf3e0;
+        --green-java: #2d5016;
+      }
+      body {
+        font-family: "Alegreya", serif;
+        background-color: var(--brown-dark);
+        color: #f5f5f4;
+      }
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: "Playfair Display", serif;
+      }
+
+      @keyframes floatBatik {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0deg);
+          opacity: 0.3;
+        }
+        50% {
+          transform: translateY(-15px) rotate(3deg);
+          opacity: 0.5;
+        }
+      }
+      .batik-float {
+        animation: floatBatik 6s ease-in-out infinite;
+      }
+      .batik-float-delay {
+        animation: floatBatik 8s ease-in-out 2s infinite;
+      }
+
+      .page {
+        display: none;
+      }
+      .page.active {
+        display: block;
+      }
+
+      .glow-btn {
+        box-shadow: 0 0 15px rgba(201, 162, 39, 0.4);
+        transition: all 0.3s;
+        background-color: var(--gold);
+        color: var(--brown-dark);
+      }
+      .glow-btn:hover {
+        box-shadow: 0 0 25px rgba(201, 162, 39, 0.7);
+        transform: scale(1.05);
+      }
+
+      .nav-btn {
+        transition: all 0.2s;
+      }
+      .nav-btn:hover,
+      .nav-btn.active-nav {
+        background: var(--gold);
+        color: var(--brown-dark);
+      }
+
+      .drag-item {
+        cursor: grab;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+      .drag-item:active {
+        cursor: grabbing;
+        transform: scale(1.05);
+      }
+      .drag-item.dragging {
+        opacity: 0.5;
+      }
+
+      .drop-zone {
+        border: 2px dashed var(--gold);
+        min-height: 44px;
+        transition: background 0.2s;
+      }
+      .drop-zone.drag-over {
+        background: rgba(201, 162, 39, 0.2);
+      }
+      .drop-zone.matched {
+        border-color: #16a34a;
+        background: rgba(22, 163, 74, 0.1);
+      }
+
+      .fade-in {
+        animation: fadeIn 0.4s ease;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .tab-btn.active-tab {
+        background: var(--gold);
+        color: var(--brown-dark);
+      }
+    </style>
+  </head>
+  <body class="min-h-screen text-stone-100 flex flex-col justify-between">
+    <div class="w-full">
+      <!-- LANDING PAGE -->
+      <div id="page-landing" class="page active">
+        <div class="relative min-h-screen flex flex-col items-center justify-center overflow-hidden px-4 py-12">
+          <!-- Batik ornaments -->
+          <div class="absolute top-10 left-10 w-20 h-20 batik-float opacity-30">
+            <svg viewBox="0 0 80 80" fill="none">
+              <path d="M40 5 L75 40 L40 75 L5 40 Z" stroke="#c9a227" stroke-width="2" fill="none" />
+              <circle cx="40" cy="40" r="12" stroke="#c9a227" stroke-width="1.5" fill="none" />
+              <circle cx="40" cy="40" r="5" fill="#c9a227" opacity="0.4" />
+            </svg>
+          </div>
+          <div class="absolute bottom-20 right-10 w-24 h-24 batik-float-delay opacity-30">
+            <svg viewBox="0 0 80 80" fill="none">
+              <path d="M40 10 Q60 20 70 40 Q60 60 40 70 Q20 60 10 40 Q20 20 40 10Z" stroke="#c9a227" stroke-width="2" fill="none" />
+              <path d="M30 30 L50 30 L50 50 L30 50Z" stroke="#c9a227" stroke-width="1" fill="none" />
+            </svg>
+          </div>
+          <div class="absolute top-1/3 right-1/4 w-16 h-16 batik-float opacity-20" style="animation-delay: 1s">
+            <svg viewBox="0 0 60 60" fill="none">
+              <circle cx="30" cy="30" r="25" stroke="#c9a227" stroke-width="1.5" fill="none" />
+              <path d="M30 5 L30 55 M5 30 L55 30" stroke="#c9a227" stroke-width="1" opacity="0.5" />
+            </svg>
+          </div>
+
+          <img src="images/guru.jpg" alt="Foto Guru" class="w-32 h-32 rounded-full object-cover mb-6 shadow-xl border-4 border-yellow-600/50" onerror="this.src = 'images/default.png'" />
+          <h2 class="mt-4 text-2xl font-bold text-white text-center">Sri Murwani, S.Pd</h2>
+
+          <!-- Asal Sekolah -->
+          <p class="text-lg text-amber-300 text-center mb-6">SMPN 8 Surakarta</p>
+
+          <h1 class="text-4xl md:text-5xl font-bold text-center mb-4 text-amber-400">Sinau Tembang Macapat</h1>
+          <p class="text-lg text-center mb-8 max-w-md opacity-90 text-stone-300">Aplikasi interaktif kagem nyinaoni lan nglestarekake kabudayan luhur Tembang Macapat Jawa.</p>
+          <button class="glow-btn px-8 py-4 rounded-full text-lg font-bold" onclick="showPage('page-main')">Mulai Sinau</button>
+        </div>
+      </div>
+
+      <!-- MAIN / NAV -->
+      <div id="page-main" class="page">
+        <header class="sticky top-0 z-50 bg-stone-900/95 backdrop-blur border-b border-yellow-700/30">
+          <nav class="flex flex-wrap justify-center gap-2 p-3">
+            <button class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-yellow-100 active-nav" onclick="showPage('page-landing')">🏠 home</button>
+            <button class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-yellow-100 active-nav" onclick="showPage('page-main')">🏠 Utama</button>
+            <button class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-yellow-100" onclick="showPage('page-wulangan')">📖 Wulangan</button>
+            <button class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-yellow-100" onclick="showPage('page-gladhen')">🎯 Gladhen</button>
+            <button class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-yellow-100" onclick="showPage('page-upload')">📤 Ngunggah</button>
+            <button class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-yellow-100" onclick="showPage('page-biji')">🏆 Biji</button>
+            <button class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-yellow-100" onclick="showPage('page-babagan')">ℹ️ Babagan</button>
+            <button class="mute-btn nav-btn px-3 py-2 rounded-lg text-sm text-yellow-100" onclick="toggleMute()" title="Mute/Unmute">🔊</button>
+          </nav>
+        </header>
+        <main class="max-w-4xl mx-auto p-4 pb-20">
+          <div class="text-center py-12 fade-in">
+            <h2 class="text-3xl font-bold mb-4 text-amber-400">Sugeng Rawuh ing Aplikasi Sinau Macapat!</h2>
+            <p class="text-lg text-stone-300 mb-8">Pilih menu ing ngisor iki kagem miwiti sinau babagan aturan, filosofi, lan gladhen tembang.</p>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+              <button onclick="showPage('page-wulangan')" class="p-6 rounded-xl bg-stone-800/50 border border-yellow-700/30 hover:border-yellow-500 transition text-center">
+                <div class="text-3xl mb-2">📖</div>
+                <span class="text-yellow-100 font-medium block">Wulangan (Materi)</span>
+              </button>
+              <button onclick="showPage('page-gladhen')" class="p-6 rounded-xl bg-stone-800/50 border border-yellow-700/30 hover:border-yellow-500 transition text-center">
+                <div class="text-3xl mb-2">🎯</div>
+                <span class="text-yellow-100 font-medium block">Gladhen Interaktif</span>
+              </button>
+              <button onclick="showPage('page-upload')" class="p-6 rounded-xl bg-stone-800/50 border border-yellow-700/30 hover:border-yellow-500 transition text-center">
+                <div class="text-3xl mb-2">📤</div>
+                <span class="text-yellow-100 font-medium block">Ngunggah Wangsulan</span>
+              </button>
+              <button onclick="showPage('page-biji')" class="p-6 rounded-xl bg-stone-800/50 border border-yellow-700/30 hover:border-yellow-500 transition text-center">
+                <div class="text-3xl mb-2">🏆</div>
+                <span class="text-yellow-100 font-medium block">Biji & Progress</span>
+              </button>
+              <button onclick="showPage('page-babagan')" class="p-6 rounded-xl bg-stone-800/50 border border-yellow-700/30 hover:border-yellow-500 transition text-center">
+                <div class="text-3xl mb-2">ℹ️</div>
+                <span class="text-yellow-100 font-medium block">Babagan Aplikasi</span>
+              </button>
+            </div>
+          </div>
+        </main>
+      </div>
+
+      <!-- WULANGAN (MATERI) -->
+      <div id="page-wulangan" class="page">
+        <header class="sticky top-0 z-50 bg-stone-900/95 backdrop-blur border-b border-yellow-700/30">
+          <nav class="flex flex-wrap justify-center gap-2 p-3">
+            <button class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-yellow-100" onclick="showPage('page-main')">🏠</button>
+            <button class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-yellow-100 active-nav" onclick="showPage('page-wulangan')">📖 Wulangan</button>
+            <button class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-yellow-100" onclick="showPage('page-gladhen')">🎯 Gladhen</button>
+            <button class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-yellow-100" onclick="showPage('page-upload')">📤 Ngunggah</button>
+            <button class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-yellow-100" onclick="showPage('page-biji')">🏆 Biji</button>
+            <button class="mute-btn nav-btn px-3 py-2 rounded-lg text-sm text-yellow-100" onclick="toggleMute()">🔊</button>
+          </nav>
+        </header>
+        <main class="max-w-4xl mx-auto p-4 pb-20 fade-in">
+          <img src="https://images.unsplash.com/photo-1578849278619-e73505e9610f?auto=format&fit=crop&q=80&w=800" class="w-full h-48 object-cover rounded-xl mb-6 shadow-lg border border-yellow-700/30" alt="Javanese Heritage Background" />
+
+          <!-- Tabs -->
+          <div class="flex flex-wrap gap-2 mb-6">
+            <button class="tab-btn active-tab px-4 py-2 rounded-lg text-sm font-medium border border-yellow-700/30" onclick="showMateri(0)">Pangertosan</button>
+            <button class="tab-btn px-4 py-2 rounded-lg text-sm font-medium border border-yellow-700/30 text-yellow-100" onclick="showMateri(1)">Unsur-unsur</button>
+            <button class="tab-btn px-4 py-2 rounded-lg text-sm font-medium border border-yellow-700/30 text-yellow-100" onclick="showMateri(2)">Jenis Tembang</button>
+            <button class="tab-btn px-4 py-2 rounded-lg text-sm font-medium border border-yellow-700/30 text-yellow-100" onclick="showMateri(3)">Guru Lagu</button>
+          </div>
+
+          <!-- Materi 0: Pangertosan -->
+          <div id="materi-0" class="materi-content">
+            <div class="bg-stone-800/50 rounded-xl p-6 border border-yellow-700/20 space-y-4">
+              <h3 class="text-2xl font-bold text-amber-400">Pangertosan Tembang Macapat</h3>
+              <div class="space-y-3 text-stone-200">
+                <h4 class="font-bold text-yellow-300">Sastra lan Tembang</h4>
+                <p class="leading-relaxed">
+                  Tembang Macapat yaiku salah sawijining tembang Jawa tradisional kang kaiket dening aturan-aturan tartamtu kayata guru gatra, guru wilangan, lan guru lagu. Tembang iki nduweni sajarah lan filosofi dhuwur ing bebrayan Jawa.
+                </p>
+                <h4 class="font-bold text-yellow-300 pt-2">Sajarah Ringkes</h4>
+                <p class="leading-relaxed">Tembang Macapat diprakirakake metu ing pungkasan jaman Majapahit lan wiwit ngrembaka banget nalika jaman Wali Sanga minangkapun sarana dakwah lan piwulang luhur Islam sarta kabudayan.</p>
+                <h4 class="font-bold text-yellow-300 pt-2">Fungsi lan Guna</h4>
+                <p class="leading-relaxed">Tembang Macapat ora mung kagem lelipur, nanging uga dadi sarana nulis pitutur luhur, wewaler, sejarah, sarta piwulang moral dhumateng masyarakat Jawi.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Materi 1: Unsur-unsur -->
+          <div id="materi-1" class="materi-content hidden">
+            <div class="bg-stone-800/50 rounded-xl p-6 border border-yellow-700/20 space-y-4">
+              <h3 class="text-2xl font-bold text-amber-400">Unsur-unsur Tembang Macapat</h3>
+              <div class="space-y-3 text-stone-200">
+                <p class="leading-relaxed"><strong>1. Guru Gatra:</strong> Cacahing larik (baris) saben sapada (bait) tembang.</p>
+                <p class="leading-relaxed"><strong>2. Guru Wilangan:</strong> Cacahing wanda (suku kata) saben sagatra (baris).</p>
+                <p class="leading-relaxed"><strong>3. Guru Lagu:</strong> Tibaning swara vokal ing pungkasaning gatra (baris).</p>
+              </div>
+              <h4 class="font-bold text-yellow-300 pt-4">Tabel Watak lan Filosofi Tembang Macapat</h4>
+              <div class="overflow-x-auto">
+                <table class="w-full text-sm text-stone-200 border-collapse">
+                  <thead>
+                    <tr class="border-b border-yellow-700/30">
+                      <th class="p-2 text-left text-yellow-400">No</th>
+                      <th class="p-2 text-left text-yellow-400">Tembang</th>
+                      <th class="p-2 text-left text-yellow-400">Watak</th>
+                      <th class="p-2 text-left text-yellow-400">Makna Filosofis</th>
+                    </tr>
+                  </thead>
+                  <tbody id="watak-table"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Materi 2: Jinis Tembang -->
+          <div id="materi-2" class="materi-content hidden">
+            <div class="bg-stone-800/50 rounded-xl p-6 border border-yellow-700/20 space-y-4">
+              <h3 class="text-2xl font-bold text-amber-400">11 Jinis Tembang Macapat</h3>
+              <p class="text-stone-300 mb-4">Ing ngisor iki urutan tembang macapat kang nggambarake lakuning urip manungsa saka guwa garba nganti tilar donya:</p>
+              <div id="tembang-list" class="space-y-3"></div>
+            </div>
+          </div>
+
+          <!-- Materi 3: Guru Wilangan lan Guru Lagu -->
+          <div id="materi-3" class="materi-content hidden">
+            <div class="bg-stone-800/50 rounded-xl p-6 border border-yellow-700/20 space-y-4">
+              <h3 class="text-2xl font-bold text-amber-400 mb-4">Guru Wilangan lan Guru Lagu Tembang Macapat</h3>
+
+              <p class="text-stone-300 mb-4">Guru Wilangan yaiku cacahing wanda (suku kata) saben gatra, dene Guru Lagu yaiku swara vokal ing pungkasan saben gatra.</p>
+
+              <div class="overflow-x-auto">
+                <table class="w-full border-collapse text-sm">
+                  <thead>
+                    <tr class="bg-yellow-700/20 border-b border-yellow-700">
+                      <th class="p-3 text-left text-yellow-300">No</th>
+                      <th class="p-3 text-left text-yellow-300">Tembang Macapat</th>
+                      <th class="p-3 text-left text-yellow-300">Guru Wilangan lan Guru Lagu</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr class="border-b border-yellow-700/20 hover:bg-stone-700/30">
+                      <td class="p-3">1</td>
+                      <td class="p-3 font-semibold text-amber-300">Maskumambang</td>
+                      <td class="p-3">12i, 6a, 8i, 8a</td>
+                    </tr>
+
+                    <tr class="border-b border-yellow-700/20 hover:bg-stone-700/30">
+                      <td class="p-3">2</td>
+                      <td class="p-3 font-semibold text-amber-300">Mijil</td>
+                      <td class="p-3">10i, 6o, 10e, 10i, 6i, 6u</td>
+                    </tr>
+
+                    <tr class="border-b border-yellow-700/20 hover:bg-stone-700/30">
+                      <td class="p-3">3</td>
+                      <td class="p-3 font-semibold text-amber-300">Kinanthi</td>
+                      <td class="p-3">8u, 8i, 8a, 8i, 8a, 8i</td>
+                    </tr>
+
+                    <tr class="border-b border-yellow-700/20 hover:bg-stone-700/30">
+                      <td class="p-3">4</td>
+                      <td class="p-3 font-semibold text-amber-300">Sinom</td>
+                      <td class="p-3">8a, 8i, 8a, 8i, 7i, 8u, 7a, 8i, 12a</td>
+                    </tr>
+
+                    <tr class="border-b border-yellow-700/20 hover:bg-stone-700/30">
+                      <td class="p-3">5</td>
+                      <td class="p-3 font-semibold text-amber-300">Asmaradana</td>
+                      <td class="p-3">8i, 8a, 8e, 8a, 7a, 8u, 8a</td>
+                    </tr>
+
+                    <tr class="border-b border-yellow-700/20 hover:bg-stone-700/30">
+                      <td class="p-3">6</td>
+                      <td class="p-3 font-semibold text-amber-300">Gambuh</td>
+                      <td class="p-3">7u, 10u, 12i, 8u, 8o</td>
+                    </tr>
+
+                    <tr class="border-b border-yellow-700/20 hover:bg-stone-700/30">
+                      <td class="p-3">7</td>
+                      <td class="p-3 font-semibold text-amber-300">Dhandhanggula</td>
+                      <td class="p-3">10i, 10a, 8e, 7u, 9i, 7a, 6u, 8a, 12i, 7a</td>
+                    </tr>
+
+                    <tr class="border-b border-yellow-700/20 hover:bg-stone-700/30">
+                      <td class="p-3">8</td>
+                      <td class="p-3 font-semibold text-amber-300">Durma</td>
+                      <td class="p-3">12a, 7i, 6a, 7a, 8i, 5a, 7i</td>
+                    </tr>
+
+                    <tr class="border-b border-yellow-700/20 hover:bg-stone-700/30">
+                      <td class="p-3">9</td>
+                      <td class="p-3 font-semibold text-amber-300">Pangkur</td>
+                      <td class="p-3">8a, 11i, 8u, 7a, 12u, 8a, 8i</td>
+                    </tr>
+
+                    <tr class="border-b border-yellow-700/20 hover:bg-stone-700/30">
+                      <td class="p-3">10</td>
+                      <td class="p-3 font-semibold text-amber-300">Megatruh</td>
+                      <td class="p-3">12u, 8i, 8u, 8i, 8o</td>
+                    </tr>
+
+                    <tr class="hover:bg-stone-700/30">
+                      <td class="p-3">11</td>
+                      <td class="p-3 font-semibold text-amber-300">Pocung</td>
+                      <td class="p-3">12u, 6a, 8i, 12a</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+
+      <!-- GLADHEN INTERAKTIF -->
+      <div id="page-gladhen" class="page">
+        <header class="sticky top-0 z-50 bg-stone-900/95 backdrop-blur border-b border-yellow-700/30">
+          <nav class="flex flex-wrap justify-center gap-2 p-3">
+            <button class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-yellow-100" onclick="showPage('page-main')">🏠</button>
+            <button class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-yellow-100" onclick="showPage('page-wulangan')">📖 Wulangan</button>
+            <button class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-yellow-100 active-nav" onclick="showPage('page-gladhen')">🎯 Gladhen</button>
+            <button class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-yellow-100" onclick="showPage('page-upload')">📤 Ngunggah</button>
+            <button class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-yellow-100" onclick="showPage('page-biji')">🏆 Biji</button>
+            <button class="mute-btn nav-btn px-3 py-2 rounded-lg text-sm text-yellow-100" onclick="toggleMute()">🔊</button>
+          </nav>
+        </header>
+        <main class="max-w-4xl mx-auto p-4 pb-20 fade-in">
+          <div class="flex gap-2 mb-6">
+            <button class="tab-btn active-tab px-4 py-2 rounded-lg text-sm font-medium border border-yellow-700/30" onclick="showGladhen('menjodohkan')">Menjodohaken</button>
+            <button class="tab-btn px-4 py-2 rounded-lg text-sm font-medium border border-yellow-700/30 text-yellow-100" onclick="showGladhen('wilangan')">Guru Wilangan</button>
+          </div>
+
+          <!-- Menjodohkan (Interactive Match) -->
+          <div id="gladhen-menjodohkan" class="gladhen-section">
+            <div class="bg-stone-800/50 rounded-xl p-6 border border-yellow-700/20">
+              <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold text-amber-400">Gladhen Menjodohaken (Jodohna Tembang lan Watake!)</h3>
+                <div id="jodoh-timer" class="text-yellow-300 font-mono text-lg">00:00</div>
+              </div>
+              <p class="text-stone-300 text-sm mb-4">Petunjuk: Klik pilihan <strong>Jeneng Tembang</strong> banjur klik kothak <strong>Watak</strong> kang cocog!</p>
+
+              <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                  <p class="text-yellow-300 text-sm font-medium mb-2">Jeneng Tembang:</p>
+                  <div id="drag-items" class="space-y-2 flex flex-col"></div>
+                </div>
+                <div>
+                  <p class="text-yellow-300 text-sm font-medium mb-2">Watak / Makna:</p>
+                  <div id="drop-zones" class="space-y-2"></div>
+                </div>
+              </div>
+
+              <div id="jodoh-result" class="mt-4 hidden text-center p-4 rounded-lg bg-green-900/30 border border-green-500/30">
+                <p class="text-green-300 text-lg font-bold">✓ Apik banget!</p>
+                <p id="jodoh-score-text" class="text-green-200"></p>
+              </div>
+              <button class="mt-4 glow-btn px-6 py-2 rounded-lg bg-yellow-700 text-stone-950 font-bold" onclick="resetMenjodohkan()">Baleni Maneh</button>
+            </div>
+          </div>
+
+          <!-- Guru Wilangan Quiz -->
+          <div id="gladhen-wilangan" class="gladhen-section hidden">
+            <div class="bg-stone-800/50 rounded-xl p-6 border border-yellow-700/20">
+              <h3 class="text-xl font-bold text-amber-400 mb-2">Gladhen Guru Wilangan lan Lagu</h3>
+              <p class="text-stone-300 text-sm mb-4">Etungen cacahing suku kata (guru wilangan) sarta tentokaken guru lagu ing pungkasaning gatra!</p>
+
+              <div id="wilangan-questions" class="space-y-4"></div>
+
+              <button class="mt-6 glow-btn px-6 py-2 rounded-lg bg-yellow-700 text-stone-950 font-bold" onclick="checkWilangan()">Priksa Wangsulan</button>
+
+              <div id="wil-result" class="mt-4 hidden text-center p-4 rounded-lg bg-green-900/30 border border-green-500/30">
+                <p id="wil-score-text" class="text-green-300 text-lg font-bold"></p>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+
+      <!-- UPLOAD -->
+      <div id="page-upload" class="page">
+        <header class="sticky top-0 z-50 bg-stone-900/95 backdrop-blur border-b border-yellow-700/30">
+          <nav class="flex flex-wrap justify-center gap-2 p-3">
+            <button class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-yellow-100" onclick="showPage('page-main')">🏠</button>
+            <button class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-yellow-100" onclick="showPage('page-wulangan')">📖 Wulangan</button>
+            <button class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-yellow-100" onclick="showPage('page-gladhen')">🎯 Gladhen</button>
+            <button class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-yellow-100 active-nav" onclick="showPage('page-upload')">📤 Ngunggah</button>
+            <button class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-yellow-100" onclick="showPage('page-biji')">🏆 Biji</button>
+          </nav>
+        </header>
+        <main class="max-w-4xl mx-auto p-4 pb-20 fade-in">
+          <div class="bg-stone-800/50 rounded-xl p-6 border border-yellow-700/20">
+            <h3 class="text-2xl font-bold text-amber-400 mb-4">Ngunggah Karya Aksara Jawa</h3>
+            <p class="text-stone-300 mb-6 leading-relaxed">Tulisen salah siji pada tembang ing ngisor iki nganggo Aksara Jawa ing kertas, banjur foto lan unggah asil karyamu ing kene kagem entuk Lencana Penulis!</p>
+
+            <div class="bg-stone-900/50 rounded-lg p-4 mb-6 border border-yellow-700/10 text-stone-200 text-sm space-y-4">
+              <div>
+                <p class="font-bold text-yellow-300 mb-1">Tembang Kinanthi:</p>
+                <p class="italic">Sinau aksara Jawa / Supaya luwih wasis / Budaya kudu dijaga / Aja nganti luntur sirna / Tansah sregep ngudi kawruh / Kanggo masa depan mulya</p>
+              </div>
+              <div>
+                <p class="font-bold text-yellow-300 mb-1">Tembang Pocung:</p>
+                <p class="italic">Aksara Jawa luhur / Warisan para leluhur / Kudu tansah dijaga / Supaya lestari</p>
+              </div>
+            </div>
+
+            <div id="upload-area" class="border-2 border-dashed border-yellow-700/50 rounded-xl p-8 text-center cursor-pointer hover:border-yellow-500 transition" onclick="document.getElementById('file-input').click()">
+              <div class="text-4xl mb-2">📷</div>
+              <p class="text-yellow-100 font-medium">Klik kagem milih foto/gambar</p>
+              <p class="text-yellow-50/60 text-sm">utawa selehake file gambar ing kene</p>
+              <input type="file" id="file-input" accept="image/*" class="hidden" onchange="handleUpload(event)" />
+            </div>
+
+            <div id="upload-preview" class="hidden mt-4">
+              <img id="preview-img" class="mx-auto w-full max-h-64 object-contain rounded-lg border border-yellow-700/30 mb-3" />
+              <button class="w-full glow-btn px-6 py-2 rounded-lg bg-yellow-700 text-stone-950 font-bold" onclick="submitUpload()">Kirim Wangsulan</button>
+            </div>
+
+            <div id="upload-success" class="hidden mt-4 p-4 rounded-lg bg-green-900/30 border border-green-500/30 text-center">
+              <p class="text-green-300 font-bold">✓ Wangsulan sampun dikirim lan Lencana kasil di-unlock!</p>
+            </div>
+          </div>
+        </main>
+      </div>
+
+      <!-- BIJI (NILAI) -->
+      <div id="page-biji" class="page">
+        <header class="sticky top-0 z-50 bg-stone-900/95 backdrop-blur border-b border-yellow-700/30">
+          <nav class="flex flex-wrap justify-center gap-2 p-3">
+            <button class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-yellow-100" onclick="showPage('page-main')">🏠</button>
+            <button class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-yellow-100" onclick="showPage('page-wulangan')">📖 Wulangan</button>
+            <button class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-yellow-100" onclick="showPage('page-gladhen')">🎯 Gladhen</button>
+            <button class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-yellow-100" onclick="showPage('page-upload')">📤 Ngunggah</button>
+            <button class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-yellow-100 active-nav" onclick="showPage('page-biji')">🏆 Biji</button>
+          </nav>
+        </header>
+        <main class="max-w-4xl mx-auto p-4 pb-20 fade-in">
+          <div class="bg-stone-800/50 rounded-xl p-6 border border-yellow-700/20">
+            <h3 class="text-2xl font-bold text-amber-400 mb-6">Prestasi & Progress Sinau</h3>
+            <div class="grid md:grid-cols-2 gap-4 mb-6">
+              <div class="bg-stone-900/50 p-4 rounded-lg border border-yellow-700/10 text-center">
+                <p class="text-yellow-300 text-sm">Menjodohaken</p>
+                <p id="score-jodoh" class="text-3xl font-bold text-yellow-100">0</p>
+              </div>
+              <div class="bg-stone-900/50 p-4 rounded-lg border border-yellow-700/10 text-center">
+                <p class="text-yellow-300 text-sm">Guru Wilangan</p>
+                <p id="score-wil" class="text-3xl font-bold text-yellow-100">0</p>
+              </div>
+            </div>
+
+            <div class="mb-6">
+              <p class="text-yellow-300 text-sm mb-2">Progress Sinau Sakabehe:</p>
+              <div class="w-full bg-stone-700 rounded-full h-4">
+                <div id="progress-bar" class="bg-gradient-to-r from-yellow-600 to-yellow-400 h-4 rounded-full transition-all" style="width: 0%"></div>
+              </div>
+              <p id="progress-text" class="text-yellow-50/60 text-sm mt-1">0%</p>
+            </div>
+
+            <h4 class="text-lg font-bold text-yellow-300 mb-3">Lencana Kamulyan (Badges)</h4>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div id="badge-warga" class="p-4 rounded-lg border border-yellow-700/20 text-center opacity-40 bg-stone-900/50">
+                <div class="text-3xl mb-1">🏅</div>
+                <p class="text-yellow-100 text-sm font-medium">Warga Budaya Jawa</p>
+                <p class="text-yellow-50/50 text-xs">Waca kabeh sub-materi</p>
+              </div>
+              <div id="badge-ahli" class="p-4 rounded-lg border border-yellow-700/20 text-center opacity-40 bg-stone-900/50">
+                <div class="text-3xl mb-1">🎖️</div>
+                <p class="text-yellow-100 text-sm font-medium">Ahli Tembang</p>
+                <p class="text-yellow-50/50 text-xs">Rampungke gladhen nilai ≥ 80%</p>
+              </div>
+              <div id="badge-penulis" class="p-4 rounded-lg border border-yellow-700/20 text-center opacity-40 bg-stone-900/50">
+                <div class="text-3xl mb-1">✍️</div>
+                <p class="text-yellow-100 text-sm font-medium">Panulis Aksara Jawa</p>
+                <p class="text-yellow-50/50 text-xs">Sukses ngunggah tulisan tangan</p>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+
+      <!-- BABAGAN -->
+      <div id="page-babagan" class="page">
+        <header class="sticky top-0 z-50 bg-stone-900/95 backdrop-blur border-b border-yellow-700/30">
+          <nav class="flex flex-wrap justify-center gap-2 p-3">
+            <button class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-yellow-100" onclick="showPage('page-main')">🏠 Utama</button>
+            <button class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-yellow-100 active-nav" onclick="showPage('page-babagan')">ℹ️ Babagan</button>
+          </nav>
+        </header>
+        <main class="max-w-4xl mx-auto p-4 pb-20 fade-in">
+          <div class="bg-stone-800/50 rounded-xl p-6 border border-yellow-700/20">
+            <h3 class="text-2xl font-bold text-amber-400 mb-4">Babagan Aplikasi</h3>
+            <p class="text-stone-300 leading-relaxed mb-4">
+              Aplikasi **Sinau Tembang Macapat** iki digawe minangka sarana sinau digital interaktif kanggo siswa, akademisi, utawa sapa wae sing kepengin nguri-uri sarta nyinaoni aturan dhasar, makna, lan jinis Tembang Macapat.
+            </p>
+            <p class="text-stone-300 leading-relaxed">Mugi-mugi aplikasi iki migunani sarta saget njaga warisan luhur kabudayan Jawi tetep lestari ing jaman modheren iki.</p>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-stone-950 py-3 text-center border-t border-yellow-700/30 mt-12 w-full">
+      <p class="text-stone-400 text-sm italic">"Rukun agawe santosa, crah agawe bubrah." - Lestarekake Budaya Jawa</p>
+    </footer>
+
+    <script>
+      // === STATE ===
+      let scores = { menjodohkan: 0, wilangan: 0 };
+      let uploaded = false;
+      let materiVisited = [false, false, false, false];
+      let audioCtx = null;
+      let isMuted = false;
+      let timerInterval = null;
+      let timerSeconds = 0;
+      let selectedDragItem = null;
+
+      // === INIT ON LOAD ===
+      window.onload = function () {
+        buildWatakTable();
+        buildTembangList();
+        initMenjodohkan();
+        initWilangan();
+        startTimer();
+        lucide.createIcons();
+      };
+
+      // === AUDIO SYNTHESIZER (Gamelan effect) ===
+      function playTone(freq, type = "sine", duration = 0.5) {
+        if (isMuted) return;
+        try {
+          if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          }
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+          gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.00001, audioCtx.currentTime + duration);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start();
+          osc.stop(audioCtx.currentTime + duration);
+        } catch (e) {
+          console.error("Audio error: ", e);
+        }
+      }
+
+      function toggleMute() {
+        isMuted = !isMuted;
+        document.querySelectorAll(".mute-btn").forEach((btn) => {
+          btn.textContent = isMuted ? "🔇" : "🔊";
+        });
+      }
+
+      // === NAVIGATION ===
+      function showPage(id) {
+        document.querySelectorAll(".page").forEach((p) => p.classList.remove("active"));
+        const page = document.getElementById(id);
+        if (page) {
+          page.classList.add("active");
+          page.querySelector("main")?.classList.add("fade-in");
+        }
+
+        // Update Nav active style
+        document.querySelectorAll("nav button").forEach((btn) => {
+          if (btn.getAttribute("onclick")?.includes(`'${id}'`)) {
+            btn.classList.add("active-nav");
+          } else {
+            btn.classList.remove("active-nav");
+          }
+        });
+
+        if (id === "page-biji") {
+          updateBijiUI();
+        }
+      }
+
+      // === MATERI ===
+      function showMateri(idx) {
+        document.querySelectorAll(".materi-content").forEach((m) => m.classList.add("hidden"));
+        document.getElementById("materi-" + idx)?.classList.remove("hidden");
+        document.querySelectorAll("#page-wulangan .tab-btn").forEach((b, i) => {
+          b.classList.toggle("active-tab", i === idx);
+          b.classList.toggle("text-yellow-100", i !== idx);
+        });
+        materiVisited[idx] = true;
+        checkMateriProgress();
+      }
+
+      function checkMateriProgress() {
+        if (materiVisited.every((v) => v === true)) {
+          document.getElementById("badge-warga")?.classList.remove("opacity-40");
+        }
+      }
+
+      const watakData = [
+        [1, "Mijil", "Tinarbuka, semanak", "Laire manungsa ing donya"],
+        [2, "Kinanthi", "Senang, asih, telaten", "Masa bocah kang kudu dibimbing"],
+        [3, "Sinom", "Grapyak, resep, sumanak", "Masa mudha kebak piwulang"],
+        [4, "Asmaradana", "Sengsem, sedih, prihatin", "Masa ngenal tresna lan rasa asmara"],
+        [5, "Dhandhanggula", "Luwes, resep, gumbira", "Masa urip kang sarwa kepenak lan becik"],
+        [6, "Durma", "Keras, nesu, wani", "Ngasah jiwa nggayuh kaadilan"],
+        [7, "Pangkur", "Sereng, teges, gagah", "Nyingkiri hawa nafsu kadonyan"],
+        [8, "Maskumambang", "Nelangsa, prihatin", "Ruh sadurunge lair / rasa sedih"],
+        [9, "Gambuh", "Semanak, sumadulur", "Kerukunan lan pitutur persahabatan"],
+        [10, "Megatruh", "Sedih, nelangsa", "Pisahe nyawa saka raga (mati)"],
+        [11, "Pocung", "Kendho, sembrana, lucu", "Layon dibungkus mori (pungkasane urip)"],
+      ];
+
+      function buildWatakTable() {
+        const tbody = document.getElementById("watak-table");
+        if (!tbody) return;
+        tbody.innerHTML = watakData
+          .map(
+            (r) => `
+          <tr class="border-b border-yellow-700/10 hover:bg-stone-800/40">
+            <td class="p-2">${r[0]}</td>
+            <td class="p-2 font-medium text-amber-300">${r[1]}</td>
+            <td class="p-2 text-stone-300">${r[2]}</td>
+            <td class="p-2 text-stone-400">${r[3]}</td>
+          </tr>`,
+          )
+          .join("");
+      }
+
+      function buildTembangList() {
+        const div = document.getElementById("tembang-list");
+        if (!div) return;
+        div.innerHTML = watakData
+          .map(
+            (t) => `
+              <div class="flex flex-wrap items-center justify-between bg-stone-900/50 p-3 rounded-lg border border-yellow-700/10 gap-2">
+                <div>
+                  <span class="text-yellow-100 font-medium">${t[0]}. ${t[1]}</span>
+                  <p class="text-xs text-stone-400">${t[2]} | ${t[3]}</p>
+                </div>
+                <a href="https://www.youtube.com/results?search_query=tembang+${t[1].toLowerCase()}+macapat" target="_blank" rel="noopener noreferrer" class="text-yellow-400 text-sm hover:underline flex items-center gap-1">
+                  <span>🎵 Mirengaken</span>
+                </a>
+              </div>`,
+          )
+          .join("");
+      }
+
+      // === GLADHEN SECTIONS TOGGLE ===
+      function showGladhen(section) {
+        document.querySelectorAll(".gladhen-section").forEach((sec) => sec.classList.add("hidden"));
+        document.getElementById(`gladhen-${section}`).classList.remove("hidden");
+
+        document.querySelectorAll("#page-gladhen .tab-btn").forEach((btn) => {
+          if (btn.getAttribute("onclick").includes(section)) {
+            btn.classList.add("active-tab");
+            btn.classList.remove("text-yellow-100");
+          } else {
+            btn.classList.remove("active-tab");
+            btn.classList.add("text-yellow-100");
+          }
+        });
+      }
+
+      // === TIMER ===
+      function startTimer() {
+        timerInterval = setInterval(() => {
+          timerSeconds++;
+          const mins = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
+          const secs = String(timerSeconds % 60).padStart(2, "0");
+          const timerEl = document.getElementById("jodoh-timer");
+          if (timerEl) timerEl.textContent = `${mins}:${secs}`;
+        }, 1000);
+      }
+
+      // === INTERACTIVE MATCHING (CLIC-TO-MATCH / TOUCH) ===
+      const jodohSoal = [
+        { tembang: "Dhandhanggula", jawaban: "Luwes, resep, gumbira (urip kepenak)" },
+        { tembang: "Durma", jawaban: "Keras, nesu, wani (jiwa adil)" },
+        { tembang: "Megatruh", jawaban: "Sedih, nelangsa (pisahe nyawa & raga)" },
+        { tembang: "Pocung", jawaban: "Kendho, sembrana, lucu (layon/mati)" },
+        { tembang: "Asmaradana", jawaban: "Sengsem, asmara (tresna)" },
+        { tembang: "Maskumambang", jawaban: "Nelangsa, prihatin (sadurunge lair)" },
+      ];
+
+      let selectedTembang = null;
+
+      function initMenjodohkan() {
+        const dragDiv = document.getElementById("drag-items");
+        const dropDiv = document.getElementById("drop-zones");
+        if (!dragDiv || !dropDiv) return;
+
+        // Shuffle
+        const shuffledTembang = [...jodohSoal].sort(() => Math.random() - 0.5);
+        const shuffledAnswers = [...jodohSoal].sort(() => Math.random() - 0.5);
+
+        dragDiv.innerHTML = shuffledTembang
+          .map(
+            (s) => `
+          <button id="jodoh-item-${s.tembang}" onclick="selectJodohTembang('${s.tembang}')" class="jodoh-btn bg-stone-800 text-yellow-100 hover:bg-yellow-700 hover:text-stone-900 border border-yellow-700/30 px-4 py-2 rounded-lg font-medium text-sm text-left transition-all">
+            ${s.tembang}
+          </button>
+        `,
+          )
+          .join("");
+
+        dropDiv.innerHTML = shuffledAnswers
+          .map(
+            (s) => `
+          <div id="drop-zone-${s.tembang}" onclick="matchTembang('${s.tembang}')" class="drop-zone rounded-lg px-4 py-2 text-stone-200 text-sm flex items-center justify-between cursor-pointer hover:bg-stone-800/80 transition-all">
+            <span>${s.jawaban}</span>
+            <span class="match-badge text-xs bg-stone-700 px-2 py-1 rounded hidden">Cocog!</span>
+          </div>
+        `,
+          )
+          .join("");
+      }
+
+      function selectJodohTembang(tembang) {
+        selectedTembang = tembang;
+        document.querySelectorAll(".jodoh-btn").forEach((btn) => {
+          btn.classList.remove("bg-yellow-600", "text-stone-950");
+          btn.classList.add("bg-stone-800", "text-yellow-100");
+        });
+
+        const selectedBtn = document.getElementById(`jodoh-item-${tembang}`);
+        if (selectedBtn) {
+          selectedBtn.classList.remove("bg-stone-800", "text-yellow-100");
+          selectedBtn.classList.add("bg-yellow-600", "text-stone-950");
+        }
+        playTone(392, "sine", 0.1); // gamelan G note
+      }
+
+      let correctMatches = 0;
+      function matchTembang(targetTembang) {
+        if (!selectedTembang) return;
+
+        if (selectedTembang === targetTembang) {
+          // Match success
+          const zone = document.getElementById(`drop-zone-${targetTembang}`);
+          const btn = document.getElementById(`jodoh-item-${selectedTembang}`);
+
+          if (zone && btn) {
+            zone.classList.add("matched");
+            zone.querySelector(".match-badge").classList.remove("hidden");
+            btn.classList.add("opacity-30", "pointer-events-none");
+
+            correctMatches++;
+            playTone(523, "triangle", 0.3); // High pitch (C note - success)
+
+            // Calculate Score
+            scores.menjodohkan = Math.round((correctMatches / jodohSoal.length) * 100);
+
+            if (correctMatches === jodohSoal.length) {
+              document.getElementById("jodoh-result").classList.remove("hidden");
+              document.getElementById("jodoh-score-text").textContent = `Skor Panjenengan: ${scores.menjodohkan}`;
+              playTone(659, "sine", 0.5); // Win chime
+              checkBadges();
+            }
+          }
+        } else {
+          // Wrong
+          playTone(220, "sawtooth", 0.45); // Low buzzer sound
+        }
+
+        // Reset selection
+        selectedTembang = null;
+        document.querySelectorAll(".jodoh-btn").forEach((btn) => {
+          if (!btn.classList.contains("opacity-30")) {
+            btn.classList.remove("bg-yellow-600", "text-stone-950");
+            btn.classList.add("bg-stone-800", "text-yellow-100");
+          }
+        });
+      }
+
+      function resetMenjodohkan() {
+        correctMatches = 0;
+        scores.menjodohkan = 0;
+        document.getElementById("jodoh-result").classList.add("hidden");
+        initMenjodohkan();
+        playTone(330, "sine", 0.2);
+      }
+
+      // === GLADHEN: GURU WILANGAN ===
+      const wilanganSoal = [
+        { teks: "Sinau aksara Jawa", ansWil: "7", ansLag: "a" },
+        { teks: "Supaya luwih wasis", ansWil: "7", ansLag: "i" },
+        { teks: "Aja nganti luntur sirna", ansWil: "8", ansLag: "a" },
+      ];
+
+      function initWilangan() {
+        const container = document.getElementById("wilangan-questions");
+        if (!container) return;
+
+        container.innerHTML = wilanganSoal
+          .map(
+            (q, i) => `
+          <div class="bg-stone-900/40 p-4 rounded-lg border border-yellow-700/10 space-y-2">
+            <p class="font-medium text-yellow-100">"${q.teks}"</p>
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs text-stone-400 mb-1">Guru Wilangan:</label>
+                <input type="number" id="wil-ans-${i}" class="w-full bg-stone-800 text-yellow-100 border border-yellow-700/30 rounded px-3 py-1 text-sm focus:outline-none focus:border-yellow-500" placeholder="Contoh: 7" />
+              </div>
+              <div>
+                <label class="block text-xs text-stone-400 mb-1">Guru Lagu:</label>
+                <input type="text" id="lag-ans-${i}" class="w-full bg-stone-800 text-yellow-100 border border-yellow-700/30 rounded px-3 py-1 text-sm focus:outline-none focus:border-yellow-500" placeholder="Contoh: a" maxlength="1" />
+              </div>
+            </div>
+          </div>
+        `,
+          )
+          .join("");
+      }
+
+      function checkWilangan() {
+        let correctCount = 0;
+        wilanganSoal.forEach((q, i) => {
+          const userWil = document.getElementById(`wil-ans-${i}`).value.trim();
+          const userLag = document.getElementById(`lag-ans-${i}`).value.trim().toLowerCase();
+
+          if (userWil === q.ansWil && userLag === q.ansLag) {
+            correctCount++;
+          }
+        });
+
+        scores.wilangan = Math.round((correctCount / wilanganSoal.length) * 100);
+
+        const resultDiv = document.getElementById("wil-result");
+        const scoreText = document.getElementById("wil-score-text");
+
+        resultDiv.classList.remove("hidden");
+        scoreText.textContent = `Skor Wilangan & Lagu: ${scores.wilangan}% (${correctCount}/${wilanganSoal.length} bener)`;
+
+        if (scores.wilangan === 100) {
+          playTone(523, "triangle", 0.4);
+        } else {
+          playTone(294, "sine", 0.4);
+        }
+        checkBadges();
+      }
+
+      // === UPLOAD HANDLER ===
+      function handleUpload(event) {
+        const file = event.target.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = function (e) {
+            document.getElementById("preview-img").src = e.target.result;
+            document.getElementById("upload-preview").classList.remove("hidden");
+            document.getElementById("upload-area").classList.add("hidden");
+          };
+          reader.readAsDataURL(file);
+        }
+      }
+
+      function submitUpload() {
+        uploaded = true;
+        document.getElementById("upload-preview").classList.add("hidden");
+        document.getElementById("upload-success").classList.remove("hidden");
+        playTone(523, "sine", 0.5);
+        document.getElementById("badge-penulis")?.classList.remove("opacity-40");
+        checkBadges();
+      }
+
+      // === BADGES & SCORES ===
+      function updateBijiUI() {
+        document.getElementById("score-jodoh").textContent = scores.menjodohkan;
+        document.getElementById("score-wil").textContent = scores.wilangan;
+
+        // Count overall progress percentage
+        let progress = 0;
+        if (materiVisited.every((v) => v === true)) progress += 33;
+        progress += Math.round((scores.menjodohkan / 100) * 33);
+        progress += Math.round((scores.wilangan / 100) * 34);
+
+        document.getElementById("progress-bar").style.width = `${progress}%`;
+        document.getElementById("progress-text").textContent = `${progress}% Rampung`;
+      }
+
+      function checkBadges() {
+        if (scores.menjodohkan >= 80 && scores.wilangan >= 80) {
+          document.getElementById("badge-ahli")?.classList.remove("opacity-40");
+        }
+        updateBijiUI();
+      }
+    </script>
+  </body>
+</html>
